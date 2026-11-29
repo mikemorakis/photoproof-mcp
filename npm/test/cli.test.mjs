@@ -10,7 +10,7 @@ const run = (args, env = {}) => execFileSync(process.execPath, [cli, ...args], {
 
 test("help and version", () => {
   assert.match(run(["--help"]), /photoproof setup/);
-  assert.equal(run(["-v"]).trim(), "0.1.0");
+  assert.equal(run(["-v"]).trim(), "0.1.1");
 });
 
 test("setup --json prints configs for all clients", () => {

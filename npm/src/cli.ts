@@ -4,7 +4,7 @@ import { dirname, basename, resolve } from "node:path";
 import { PhotoproofClient, PhotoproofApiError, type PageSection, type PlanId, type PlanKind, type HealthCheckName } from "./index.js";
 import { mcpConfigs, SERVER_NAME, SERVER_URL, type McpClientName } from "./config.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const CLIENTS: McpClientName[] = ["cursor", "claude-desktop", "vscode", "claude-code"];
 const ALIASES: Record<string, McpClientName> = { cursor: "cursor", claude: "claude-desktop", "claude-desktop": "claude-desktop", vscode: "vscode", code: "vscode", "claude-code": "claude-code" };
 
