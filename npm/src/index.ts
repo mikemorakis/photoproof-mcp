@@ -23,7 +23,8 @@ export interface PagesResponse { pages: Page[] }
 export interface SearchResult { title: string; url: string; markdown_url?: string; section?: string; snippet?: string; score?: number }
 export interface SearchResponse { query: string; results: SearchResult[] }
 export interface HealthCheck { ok: boolean; latency_ms: number; detail?: string }
-export interface HealthResponse { ok: boolean; checked_at: string; checks: Partial<Record<HealthCheckName, HealthCheck>> }
+/** The public endpoint returns only ok and checked_at; checks is present only for the operator's detailed report. */
+export interface HealthResponse { ok: boolean; checked_at: string; checks?: Partial<Record<HealthCheckName, HealthCheck>> }
 export interface ApiErrorBody { error: string; message: string; docs?: string }
 
 export class PhotoproofApiError extends Error {
