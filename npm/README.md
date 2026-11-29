@@ -2,7 +2,7 @@
 
 Official CLI and typed JavaScript client for [photoproof.io](https://photoproof.io), online photo proofing for photographers.
 
-- **CLI:** sets up the photoproof.io MCP server (`https://photoproof.io/mcp`) in Claude Desktop, Cursor, VS Code or Claude Code, so you can ask your AI which photos a client picked, get Lightroom file names, or create a gallery.
+- **CLI:** sets up the photoproof.io MCP server (`https://photoproof.io/mcp`) in Claude Desktop, Cursor, VS Code, Claude Code, Windsurf or Gemini CLI, so you can ask your AI which photos a client picked, get Lightroom file names, or create a gallery.
 - **Client:** typed access to the public read-only API (plans and prices, public pages, site search, service health). No API key.
 
 Docs: https://photoproof.io/developers
@@ -15,11 +15,13 @@ npx photoproof setup cursor --write   # add photoproof to ~/.cursor/mcp.json
 npx photoproof setup claude --write   # add it to Claude Desktop's config (via mcp-remote)
 npx photoproof setup vscode --write   # add it to .vscode/mcp.json in this folder
 npx photoproof setup claude-code      # print the `claude mcp add` command
+npx photoproof setup windsurf --write # add it to ~/.codeium/windsurf/mcp_config.json
+npx photoproof setup gemini --write   # add it to ~/.gemini/settings.json
 ```
 
 `npx photoproof-mcp` does the same as `photoproof setup`.
 
-`--write` keeps your other MCP servers and saves the previous file as `.bak`. Then open the app, connect photoproof, sign in to photoproof.io and click **Allow**. The connector uses OAuth; there are no API keys. In Claude (web, desktop and mobile) you can also skip the file: Customize → Connectors → Add custom connector → `https://photoproof.io/mcp`.
+`--write` keeps your other MCP servers and saves the previous file as `.bak`. Then open the app, connect photoproof, sign in to photoproof.io and click **Allow**. In Gemini CLI, run `/mcp auth photoproof` after writing the config (or use `gemini mcp add --scope user --transport http photoproof https://photoproof.io/mcp`). The connector uses OAuth; there are no API keys. In Claude (web, desktop and mobile) you can also skip the file: Customize → Connectors → Add custom connector → `https://photoproof.io/mcp`.
 
 ## Query the public API from the terminal
 

@@ -4,15 +4,15 @@ import { dirname, basename, resolve } from "node:path";
 import { PhotoproofClient, PhotoproofApiError, type PageSection, type PlanId, type PlanKind, type HealthCheckName } from "./index.js";
 import { mcpConfigs, SERVER_NAME, SERVER_URL, type McpClientName } from "./config.js";
 
-const VERSION = "0.1.1";
-const CLIENTS: McpClientName[] = ["cursor", "claude-desktop", "vscode", "claude-code"];
-const ALIASES: Record<string, McpClientName> = { cursor: "cursor", claude: "claude-desktop", "claude-desktop": "claude-desktop", vscode: "vscode", code: "vscode", "claude-code": "claude-code" };
+const VERSION = "0.1.2";
+const CLIENTS: McpClientName[] = ["cursor", "claude-desktop", "vscode", "claude-code", "windsurf", "gemini"];
+const ALIASES: Record<string, McpClientName> = { cursor: "cursor", claude: "claude-desktop", "claude-desktop": "claude-desktop", vscode: "vscode", code: "vscode", "claude-code": "claude-code", windsurf: "windsurf", gemini: "gemini", "gemini-cli": "gemini" };
 
 const HELP = `photoproof ${VERSION}: set up the photoproof.io MCP connector and query the public API.
 
 Usage
   photoproof setup [client] [--write] [--json]   MCP config for your AI app (default: all apps)
-      clients: cursor, claude (Claude Desktop), vscode, claude-code
+      clients: cursor, claude (Claude Desktop), vscode, claude-code, windsurf, gemini (Gemini CLI)
       --write  add photoproof to that app's config file (keeps your other servers, saves a .bak)
   photoproof plans [--id <id>] [--kind plan|one_off]   plans and prices (EUR, VAT incl.)
   photoproof pages [--section <section>]               public pages
@@ -67,14 +67,20 @@ function writeConfig(file: string, key: string, entry: Record<string, unknown>):
 
 function setup(args: Args): number {
   const which = args._[0];
-  if (which && !ALIASES[which]) { console.error(`Unknown client "${which}". Use one of: cursor, claude, vscode, claude-code.`); return 2; }
+  if (which && !ALIASES[which]) { console.error(`Unknown client "${which}". Use one of: cursor, claude, vscode, claude-code, windsurf, gemini.`); return 2; }
   const all = mcpConfigs(SERVER_URL);
   const list = which ? [ALIASES[which]] : CLIENTS;
   if (args.flags.write && !which) { console.error("--write needs a client, e.g. photoproof setup cursor --write"); return 2; }
   if (args.flags.json) {
     print(JSON.stringify(Object.fromEntries(list.map((n) => {
       const c = all[n];
-      return [n, c.key && c.entry ? { file: c.file, config: { [c.key]: { [SERVER_NAME]: c.entry } } } : { command: c.command }];
+      const row: Record<string, unknown> = {};
+      if (c.key && c.entry) {
+        row.file = c.file;
+        row.config = { [c.key]: { [SERVER_NAME]: c.entry } };
+      }
+      if (c.command) row.command = c.command;
+      return [n, row];
     })), null, 2));
     return 0;
   }

@@ -66,6 +66,28 @@ Open **Cursor Settings → MCP** and add a new server, or add this to `~/.cursor
 
 Click **Connect**, sign in to photoproof.io and click **Allow**. The same config is in [`.mcp.json`](.mcp.json) at the root of this repository (for directory auto-detect).
 
+### Windsurf
+
+Add this to `~/.codeium/windsurf/mcp_config.json` (or run `npx photoproof setup windsurf --write`):
+
+```json
+{
+  "mcpServers": {
+    "photoproof": { "serverUrl": "https://photoproof.io/mcp" }
+  }
+}
+```
+
+Refresh the MCP server list in Windsurf Settings → Cascade. Sign in to photoproof.io and click **Allow**.
+
+### Gemini CLI
+
+```sh
+gemini mcp add --scope user --transport http photoproof https://photoproof.io/mcp
+```
+
+Or run `npx photoproof setup gemini --write`, which adds the same entry to `~/.gemini/settings.json`. Then start Gemini CLI, run `/mcp auth photoproof`, sign in to photoproof.io and click **Allow**.
+
 ### Other MCP clients
 
 Any client that supports remote Streamable HTTP and OAuth can use `https://photoproof.io/mcp`. See [llms-install.md](llms-install.md) for a short agent-oriented install note.

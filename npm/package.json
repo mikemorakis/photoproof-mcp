@@ -1,7 +1,7 @@
 {
   "name": "photoproof",
-  "version": "0.1.1",
-  "description": "Official photoproof.io CLI and typed client: set up the photoproof MCP server in Claude Desktop, Cursor, VS Code or Claude Code, and query the public photoproof API.",
+  "version": "0.1.2",
+  "description": "Official photoproof.io CLI and typed client: set up the photoproof MCP server in Claude Desktop, Cursor, VS Code, Claude Code, Windsurf or Gemini CLI, and query the public photoproof API.",
   "keywords": [
     "photoproof",
     "photoproof.io",
@@ -10,6 +10,8 @@
     "model-context-protocol",
     "claude",
     "cursor",
+    "windsurf",
+    "gemini",
     "photo-proofing",
     "photographers",
     "cli",
