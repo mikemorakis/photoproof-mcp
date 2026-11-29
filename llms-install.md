@@ -31,6 +31,28 @@ Customize → Connectors → Add custom connector. Name it photoproof.io, paste 
 
 chatgpt.com/plugins → Add custom MCP server. Name it photoproof.io, paste `https://photoproof.io/mcp`, choose OAuth, install, sign in, click Allow.
 
+## Windsurf
+
+Add this to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "photoproof": { "serverUrl": "https://photoproof.io/mcp" }
+  }
+}
+```
+
+Refresh the MCP list, sign in at photoproof.io, and click Allow. `npx photoproof setup windsurf --write` writes this file for you.
+
+## Gemini CLI
+
+```sh
+gemini mcp add --scope user --transport http photoproof https://photoproof.io/mcp
+```
+
+Then run `/mcp auth photoproof`, sign in at photoproof.io, and click Allow. `npx photoproof setup gemini --write` writes the equivalent entry (`url` + `type: "http"`) to `~/.gemini/settings.json`.
+
 ## Docs
 
 https://photoproof.io/mcp?utm_source=github-photoproof-mcp
