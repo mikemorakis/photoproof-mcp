@@ -125,7 +125,7 @@ async function api(cmd: string, args: Args): Promise<number> {
     const r = await client.getHealth({ check: str(args.flags.check) as HealthCheckName | undefined });
     if (json) return print(JSON.stringify(r, null, 2)), r.ok ? 0 : 1;
     print(`photoproof.io is ${r.ok ? "up" : "having problems"} (checked ${r.checked_at})`);
-    for (const [k, v] of Object.entries(r.checks)) print(`  ${k.padEnd(10)} ${v?.ok ? "ok" : "FAIL"}  ${v?.latency_ms ?? "?"} ms`);
+    for (const [k, v] of Object.entries(r.checks ?? {})) print(`  ${k.padEnd(10)} ${v?.ok ? "ok" : "FAIL"}  ${v?.latency_ms ?? "?"} ms`);
     return r.ok ? 0 : 1;
   }
   return 0;
