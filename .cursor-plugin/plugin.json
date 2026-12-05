@@ -1,0 +1,11 @@
+{
+  "name": "photoproof",
+  "version": "1.0.0",
+  "description": "Ask about your photoproof.io galleries and client picks, get Lightroom file names, or create a new empty gallery, after you sign in to photoproof.io.",
+  "author": { "name": "photoproof.io", "email": "support@photoproof.io" },
+  "homepage": "https://photoproof.io/mcp",
+  "repository": "https://github.com/mikemorakis/photoproof-mcp",
+  "license": "MIT",
+  "keywords": ["photo proofing", "photographers", "client galleries", "client selections", "lightroom"],
+  "logo": "assets/logo.png"
+}
